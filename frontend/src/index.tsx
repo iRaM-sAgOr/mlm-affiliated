@@ -4,15 +4,52 @@ import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
-import App from './App';
+import AppWithNotifications from './AppWithNotifications';
+import { setNotificationCallback } from './services/api';
 
 const theme = createTheme({
   palette: {
-    primary: {
-      main: '#1976d2',
+    mode: 'dark',
+    primary: { main: '#7c3aed' },
+    secondary: { main: '#0ea5e9' },
+    success: { main: '#22c55e' },
+    background: {
+      default: '#0b111f',
+      paper: '#111827',
     },
-    secondary: {
-      main: '#dc004e',
+  },
+  typography: {
+    fontFamily: 'Inter, Roboto, Helvetica, Arial, sans-serif',
+    h1: { fontWeight: 700, letterSpacing: '-0.02em' },
+    h2: { fontWeight: 700, letterSpacing: '-0.02em' },
+    h3: { fontWeight: 700 },
+    button: { textTransform: 'none', fontWeight: 600 },
+  },
+  shape: { borderRadius: 12 },
+  components: {
+    MuiAppBar: {
+      styleOverrides: {
+        root: {
+          background: 'linear-gradient(90deg, #0ea5e9 0%, #7c3aed 100%)',
+          boxShadow: '0 8px 24px rgba(124,58,237,0.18)',
+        },
+      },
+    },
+    MuiButton: {
+      defaultProps: { disableElevation: true },
+      styleOverrides: {
+        root: {
+          borderRadius: 10,
+        },
+      },
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          border: '1px solid rgba(255,255,255,0.08)',
+          backdropFilter: 'blur(6px)',
+        },
+      },
     },
   },
 });
@@ -36,7 +73,7 @@ root.render(
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <BrowserRouter>
-          <App />
+          <AppWithNotifications />
         </BrowserRouter>
       </ThemeProvider>
     </QueryClientProvider>
