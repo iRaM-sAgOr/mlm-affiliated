@@ -15,19 +15,15 @@ import ProfilePage from './pages/ProfilePage';
 import AdminPage from './pages/AdminPage';
 import { AuthProvider } from './hooks/useAuth';
 import ProtectedRoute from './components/ProtectedRoute';
-import { NotificationProvider } from './contexts/NotificationContext';
-import { LoadingProvider } from './contexts/LoadingContext';
 
 function App() {
   return (
-    <NotificationProvider>
-      <LoadingProvider>
-        <AuthProvider>
-          <Box sx={{ flexGrow: 1 }}>
-            <Navbar />
-            <Box sx={{ p: 2 }}>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
+    <AuthProvider>
+      <Box sx={{ flexGrow: 1 }}>
+        <Navbar />
+        <Box sx={{ p: 2 }}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/r/:linkCode" element={<AffiliateRedirect />} />
@@ -98,9 +94,7 @@ function App() {
             </Box>
           </Box>
         </AuthProvider>
-      </LoadingProvider>
-    </NotificationProvider>
-  );
+      );
 }
 
 // Affiliate link redirect component

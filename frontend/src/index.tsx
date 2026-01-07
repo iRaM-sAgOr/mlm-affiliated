@@ -5,7 +5,8 @@ import { QueryClient, QueryClientProvider } from 'react-query';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import AppWithNotifications from './AppWithNotifications';
-import { setNotificationCallback } from './services/api';
+import { NotificationProvider } from './contexts/NotificationContext';
+import { LoadingProvider } from './contexts/LoadingContext';
 
 const theme = createTheme({
   palette: {
@@ -73,7 +74,11 @@ root.render(
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <BrowserRouter>
-          <AppWithNotifications />
+          <NotificationProvider>
+            <LoadingProvider>
+              <AppWithNotifications />
+            </LoadingProvider>
+          </NotificationProvider>
         </BrowserRouter>
       </ThemeProvider>
     </QueryClientProvider>
